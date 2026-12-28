@@ -256,7 +256,7 @@ window.trendLock=async function(verify){
   const set=v=>{try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(_){}};
   const tryPw=async p=>{try{return !!(await verify(p))}catch(_){return false}};
   const saved=get();
-  if(saved){if(await tryPw(saved))return saved;set("")}
+  if(saved&&await tryPw(saved))return saved;
   document.body.classList.add("locked");
   const box=document.createElement("div");box.id="trendlock";box.className="lock";
   box.innerHTML='<h1>트렌드 사이트</h1><div class="sub">비밀번호를 한 번 넣으면 이 컴퓨터에서는 다시 묻지 않아요.</div>'
